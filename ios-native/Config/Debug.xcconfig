@@ -18,8 +18,11 @@ SWIFT_ENABLE_PROJECT_PREFIX_MAPPING = $(ALMA_PROJECT_MAP_$(PROJECT_NAME):default
 CLANG_ENABLE_PROJECT_PREFIX_MAPPING = $(ALMA_PROJECT_MAP_$(PROJECT_NAME):default=NO)
 
 // DerivedData, whatever its name and place (DD=…, OPT=1): package checkouts and
-// generated sources are there.
+// generated sources are there. SwiftPM records checkouts by their real path, and
+// Xcode keeps the path as given (/tmp is a link to /private/tmp), so both are
+// mapped. scripts/xcodebuild-debug.sh passes the real one as ALMA_CACHE_DD.
 ALMA_DERIVED_ROOT = $(BUILD_ROOT:dir:standardizepath:dir:standardizepath)
+ALMA_DERIVED_REAL = $(ALMA_CACHE_DD:default=/private$(ALMA_DERIVED_ROOT))
 
 // The IDE takes the root from this project's folder. scripts/xcodebuild-debug.sh
 // passes ALMA_CACHE_ROOT, because a package's own folder is not the worktree. It needs
@@ -27,5 +30,5 @@ ALMA_DERIVED_ROOT = $(BUILD_ROOT:dir:standardizepath:dir:standardizepath)
 ALMA_WORKTREE_ROOT = $(ALMA_CACHE_ROOT:default=$(PROJECT_DIR:dir:standardizepath))
 
 // DerivedData first: by default it is inside the worktree.
-SWIFT_OTHER_PREFIX_MAPPINGS = $(inherited) "$(ALMA_DERIVED_ROOT)=/^dd" "$(ALMA_WORKTREE_ROOT)=/^wt"
-CLANG_OTHER_PREFIX_MAPPINGS = $(inherited) "$(ALMA_DERIVED_ROOT)=/^dd" "$(ALMA_WORKTREE_ROOT)=/^wt"
+SWIFT_OTHER_PREFIX_MAPPINGS = $(inherited) "$(ALMA_DERIVED_ROOT)=/^dd" "$(ALMA_DERIVED_REAL)=/^dd" "$(ALMA_WORKTREE_ROOT)=/^wt"
+CLANG_OTHER_PREFIX_MAPPINGS = $(inherited) "$(ALMA_DERIVED_ROOT)=/^dd" "$(ALMA_DERIVED_REAL)=/^dd" "$(ALMA_WORKTREE_ROOT)=/^wt"
