@@ -41,6 +41,33 @@ xcodegen generate        # writes Alma.xcodeproj
 open Alma.xcodeproj
 ```
 
+## Build folders and the compile cache
+
+For a command-line Debug build, run `scripts/xcodebuild-debug.sh` in place of
+`xcodebuild`. It takes the same arguments and returns the same exit status.
+
+- **One build folder for each worktree:** `ios-native/DerivedData` (git ignores
+  it). Set `DD=<folder>` or `-derivedDataPath` to use another one. Two builds
+  that run at the same time need two folders, also in one worktree. Do not give
+  two worktrees the same folder.
+- **One compile cache for all worktrees** of a macOS user:
+  `~/Library/Developer/Xcode/DerivedData/CompilationCache.noindex`
+  (`Debug.xcconfig`). The first build in a new worktree takes compiled results
+  from it. It still resolves packages, links, signs and copies resources.
+- **Paths:** compiled code records `ios-native` as `/^src` and the worktree root
+  as `/^wt`. Compiler errors show real paths. The schemes load
+  `scripts/lldbinit`, so breakpoints resolve; in a terminal LLDB, run
+  `command source ios-native/scripts/lldbinit`. At run time `#filePath` is
+  `/^src/…`: a test that reads a file uses `URL(sourcePath: #filePath)`. A
+  failed assertion also reports the `/^src/…` path.
+- **Measure:** add `-showBuildTimingSummary` and read `CompilationCacheMetrics`
+  at the end of the log. `COMPILATION_CACHE_ENABLE_DIAGNOSTIC_REMARKS=YES`
+  lists each hit and miss.
+- **Limits:** a build from the Xcode window uses Xcode's own folder for each
+  project path, and Swift packages do not get these settings there. Xcode 26
+  builds without the cache. Each worktree resolves its own package versions, so
+  a new package release causes misses.
+
 ## Dev loop against a local Alma
 
 Run a hidden dev instance of the desktop app (never the one you use):
@@ -73,10 +100,9 @@ Headless build + screenshot:
 ```sh
 U=$(xcrun simctl list devices available | grep -m1 'iPhone 17 Pro' | grep -oE '[0-9A-F-]{36}')
 xcrun simctl boot $U
-xcodebuild -project Alma.xcodeproj -scheme Alma -configuration Debug \
-  -destination "platform=iOS Simulator,id=$U" -derivedDataPath /tmp/alma-dd \
-  CONFIGURATION_BUILD_DIR=/tmp/alma-out CODE_SIGNING_ALLOWED=NO build
-xcrun simctl install $U /tmp/alma-out/Alma.app
+scripts/xcodebuild-debug.sh -project Alma.xcodeproj -scheme Alma -configuration Debug \
+  -destination "platform=iOS Simulator,id=$U" CODE_SIGNING_ALLOWED=NO build
+xcrun simctl install $U DerivedData/Build/Products/Debug-iphonesimulator/Alma.app
 SIMCTL_CHILD_ALMA_DEV_BASE_URL=http://127.0.0.1:23002 xcrun simctl launch $U me.yetone.alma
 xcrun simctl io $U screenshot shot.png
 xcrun simctl ui $U appearance dark   # or light
