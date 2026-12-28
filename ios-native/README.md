@@ -69,7 +69,8 @@ For a command-line Debug build, run `scripts/xcodebuild-debug.sh` in place of
   either. A build from the Xcode window uses Xcode's own folder for each
   project path, and Swift packages do not get these settings there. Xcode 26
   builds without the cache. Each worktree resolves its own package versions, so
-  a new package release causes misses.
+  a new package release causes misses. After a change to `Config/Debug.xcconfig`,
+  an existing build folder can reuse old modules and miss: delete it once.
 - **Cost:** after you add or remove a declaration, the next build in the same
   worktree recompiles the whole Swift module, which takes longer than without
   the cache. A change inside a function body stays incremental.
