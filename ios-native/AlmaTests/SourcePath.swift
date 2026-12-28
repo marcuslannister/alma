@@ -2,7 +2,7 @@ import Foundation
 
 extension URL {
     /// A test file's `#filePath`, as a file in this tree. The compile cache
-    /// compiles the tree's paths as "/^src/…" (Debug.xcconfig), so that
+    /// compiles the tree's paths as "/^src/…" (Config/Debug.xcconfig), so that
     /// worktrees share it; the scheme tells the test where the tree is.
     init(sourcePath: String) {
         var path = sourcePath

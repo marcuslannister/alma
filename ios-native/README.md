@@ -52,7 +52,7 @@ For a command-line Debug build, run `scripts/xcodebuild-debug.sh` in place of
   two worktrees the same folder.
 - **One compile cache for all worktrees** of a macOS user:
   `~/Library/Developer/Xcode/DerivedData/CompilationCache.noindex`
-  (`Debug.xcconfig`). The first build in a new worktree takes compiled results
+  (`Config/Debug.xcconfig`). The first build in a new worktree takes compiled results
   from it. It still resolves packages, links, signs and copies resources.
 - **Paths:** compiled code records `ios-native` as `/^src` and the worktree root
   as `/^wt`. Compiler errors show real paths. The schemes load

@@ -1,4 +1,4 @@
-"""The compile cache records this tree's paths as /^src and /^wt (Debug.xcconfig).
+"""The compile cache records this tree's paths as /^src and /^wt (Config/Debug.xcconfig).
 Point LLDB back at the tree this file is in, so breakpoints and sources resolve."""
 import os
 

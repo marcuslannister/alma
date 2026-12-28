@@ -11,7 +11,7 @@ options:
   generateEmptyDirectories: true
 # Debug builds share one compile cache across worktrees (README.md).
 configFiles:
-  Debug: Debug.xcconfig
+  Debug: Config/Debug.xcconfig
 settings:
   base:
     SWIFT_VERSION: "6.0"

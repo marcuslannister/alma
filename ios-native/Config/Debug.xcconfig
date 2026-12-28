@@ -1,5 +1,5 @@
 // Local Debug builds: every worktree has its own DerivedData, and all of them
-// share one compile cache. See README.md, "Compile cache".
+// share one compile cache. See ../README.md, "Compile cache".
 //
 // A cache key holds the paths the compiler sees, so each tree's own paths are
 // mapped to fixed names ("/^src", "/^wt", …). Xcode 26 keeps the plain build.
