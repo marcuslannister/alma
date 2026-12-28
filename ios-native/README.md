@@ -67,6 +67,9 @@ For a command-line Debug build, run `scripts/xcodebuild-debug.sh` in place of
   project path, and Swift packages do not get these settings there. Xcode 26
   builds without the cache. Each worktree resolves its own package versions, so
   a new package release causes misses.
+- **Cost:** after you add or remove a declaration, the next build in the same
+  worktree recompiles the whole Swift module, which takes longer than without
+  the cache. A change inside a function body stays incremental.
 
 ## Dev loop against a local Alma
 
@@ -101,7 +104,8 @@ Headless build + screenshot:
 U=$(xcrun simctl list devices available | grep -m1 'iPhone 17 Pro' | grep -oE '[0-9A-F-]{36}')
 xcrun simctl boot $U
 scripts/xcodebuild-debug.sh -project Alma.xcodeproj -scheme Alma -configuration Debug \
-  -destination "platform=iOS Simulator,id=$U" CODE_SIGNING_ALLOWED=NO build
+  -destination "platform=iOS Simulator,id=$U" CODE_SIGNING_ALLOWED=NO \
+  -skipPackagePluginValidation -skipMacroValidation build
 xcrun simctl install $U DerivedData/Build/Products/Debug-iphonesimulator/Alma.app
 SIMCTL_CHILD_ALMA_DEV_BASE_URL=http://127.0.0.1:23002 xcrun simctl launch $U me.yetone.alma
 xcrun simctl io $U screenshot shot.png
