@@ -54,8 +54,9 @@ For a command-line Debug build, run `scripts/xcodebuild-debug.sh` in place of
   `~/Library/Developer/Xcode/DerivedData/CompilationCache.noindex`
   (`Config/Debug.xcconfig`). The first build in a new worktree takes compiled results
   from it. It still resolves packages, links, signs and copies resources.
-- **Paths:** compiled code records `ios-native` as `/^src` and the worktree root
-  as `/^wt`. Compiler errors show real paths. The schemes load
+- **Paths:** compiled code records `ios-native` as `/^src`, the DerivedData folder
+  as `/^dd` and the worktree root as `/^wt`, so another folder name or place
+  also hits. Compiler errors show real paths. The schemes load
   `scripts/lldbinit`, so breakpoints resolve; in a terminal LLDB, run
   `command source ios-native/scripts/lldbinit`. At run time `#filePath` is
   `/^src/…`: a test that reads a file uses `URL(sourcePath: #filePath)`. A
