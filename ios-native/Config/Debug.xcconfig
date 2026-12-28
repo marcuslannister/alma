@@ -2,7 +2,7 @@
 // share one compile cache. See ../README.md, "Compile cache".
 //
 // A cache key holds the paths the compiler sees, so each tree's own paths are
-// mapped to fixed names ("/^src", "/^dd", "/^wt", …). Xcode 26 keeps the plain build.
+// mapped to fixed names ("/^dd", "/^wt", …). Xcode 26 keeps the plain build.
 ALMA_CACHE_2600 = NO
 ALMA_CACHE = $(ALMA_CACHE_$(XCODE_VERSION_MAJOR):default=YES)
 
@@ -11,11 +11,11 @@ COMPILATION_CACHE_CAS_PATH = $(HOME)/Library/Developer/Xcode/DerivedData/Compila
 
 SWIFT_ENABLE_PREFIX_MAPPING = $(ALMA_CACHE)
 CLANG_ENABLE_PREFIX_MAPPING = $(ALMA_CACHE)
-// The project folder is "/^src" for this project only. Every package would get
-// the same name for its own folder, and a debugger could not tell them apart.
-ALMA_PROJECT_MAP_Alma = $(ALMA_CACHE)
-SWIFT_ENABLE_PROJECT_PREFIX_MAPPING = $(ALMA_PROJECT_MAP_$(PROJECT_NAME):default=NO)
-CLANG_ENABLE_PROJECT_PREFIX_MAPPING = $(ALMA_PROJECT_MAP_$(PROJECT_NAME):default=NO)
+// Off: Xcode's own names (/^src, /^derived, /^built) know one spelling of a path,
+// so a folder under /tmp got other keys. "/^dd" and "/^wt" below cover the same
+// folders in both spellings.
+SWIFT_ENABLE_PROJECT_PREFIX_MAPPING = NO
+CLANG_ENABLE_PROJECT_PREFIX_MAPPING = NO
 
 // DerivedData, whatever its name and place (DD=…, OPT=1): package checkouts and
 // generated sources are there. SwiftPM records checkouts by their real path, and
