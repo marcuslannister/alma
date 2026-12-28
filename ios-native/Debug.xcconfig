@@ -15,7 +15,8 @@ SWIFT_ENABLE_PROJECT_PREFIX_MAPPING = $(ALMA_CACHE)
 CLANG_ENABLE_PROJECT_PREFIX_MAPPING = $(ALMA_CACHE)
 
 // The IDE takes the root from this project's folder. scripts/xcodebuild-debug.sh
-// passes it in, because a package's own folder is not the worktree.
-ALMA_WORKTREE_ROOT = $(PROJECT_DIR:dir:standardizepath)
+// passes ALMA_CACHE_ROOT, because a package's own folder is not the worktree. It needs
+// its own name: a setting in an -xcconfig file beats one on the command line.
+ALMA_WORKTREE_ROOT = $(ALMA_CACHE_ROOT:default=$(PROJECT_DIR:dir:standardizepath))
 SWIFT_OTHER_PREFIX_MAPPINGS = $(inherited) "$(ALMA_WORKTREE_ROOT)=/^wt"
 CLANG_OTHER_PREFIX_MAPPINGS = $(inherited) "$(ALMA_WORKTREE_ROOT)=/^wt"

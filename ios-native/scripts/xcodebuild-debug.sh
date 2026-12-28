@@ -13,4 +13,4 @@ if [[ " $* " == *" -configuration Release "* ]]; then
 fi
 dd=()
 (( ${@[(Ie)-derivedDataPath]} )) || dd=(-derivedDataPath ${DD:-$ios/DerivedData})
-exec xcodebuild -xcconfig $ios/Debug.xcconfig ALMA_WORKTREE_ROOT=${root:A} $dd "$@"
+exec xcodebuild -xcconfig $ios/Debug.xcconfig ALMA_CACHE_ROOT=${root:A} $dd "$@"
